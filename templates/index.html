@@ -1,0 +1,37 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Service usage | Observability</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">S<span>+</span></div><div><strong>stackview</strong><small>OBSERVABILITY</small></div></div>
+      <div class="nav-caption">WORKSPACE</div><a class="nav-item active" href="#overview"><span class="nav-icon">◫</span>Overview</a><a class="nav-item" href="#usage"><span class="nav-icon">⌁</span>Service usage</a>
+      <div class="sidebar-bottom"><div class="avatar">OP</div><div class="profile"><strong>Ops team</strong><small>Platform workspace</small></div><span class="dots">···</span></div>
+    </aside>
+    <main class="main-content" id="overview">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> <b>Service usage</b></div><div class="top-actions"><span class="live"><i></i> Live data</span><span class="top-avatar">OP</span></div></header>
+      <section class="page-heading"><div><div class="eyebrow">MONITORING / USAGE</div><h1>Service usage</h1><p>Understand request volume, errors and spend across your services.</p></div><div class="range-tag"><span>◷</span> Oct 01 – Oct 30, 2026</div></section>
+      <section class="filter-row"><div class="filter-label"><span class="filter-glyph">≡</span><span>Filter view</span></div><label class="select-wrap"><span>Service</span><select id="serviceFilter"><option value="">All services</option></select><b>⌄</b></label><span class="filter-note">Showing daily aggregated data</span></section>
+      <section class="kpi-grid" aria-label="Key performance indicators">
+        <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Total requests</span><span class="kpi-icon icon-blue">↗</span></div><div class="kpi-value" id="requestsValue">—</div><div class="kpi-foot"><span class="mini-bar blue"></span> Requests in selected period</div></article>
+        <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Total errors</span><span class="kpi-icon icon-coral">!</span></div><div class="kpi-value" id="errorsValue">—</div><div class="kpi-foot"><span class="mini-bar coral"></span> Reported errors in period</div></article>
+        <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Total cost</span><span class="kpi-icon icon-green">$</span></div><div class="kpi-value" id="costValue">—</div><div class="kpi-foot"><span class="mini-bar green"></span> USD spend in period</div></article>
+      </section>
+      <section class="chart-grid" id="usage">
+        <article class="panel chart-panel"><div class="panel-heading"><div><h2>Request volume</h2><p>Daily requests across selected services</p></div><span class="chart-legend"><i class="legend-blue"></i> Requests</span></div><div class="chart-area"><canvas id="requestsChart" aria-label="Daily requests chart"></canvas></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><h2>Errors &amp; cost</h2><p>Daily totals for the selected period</p></div></div><div class="chart-area"><canvas id="errorsChart" aria-label="Daily errors and cost chart"></canvas></div><div class="legend-row"><span><i class="legend-coral"></i> Errors</span><span><i class="legend-green"></i> Cost (USD)</span></div></article>
+      </section>
+      <section class="quality panel"><div class="quality-head"><div class="quality-title"><span class="quality-icon">!</span><div><h2>Data quality</h2><p id="qualitySummary">Checking source records…</p></div></div><button id="toggleIssues" class="text-button" type="button">View details <span>⌄</span></button></div><div id="issuesList" class="issues-list" hidden></div></section>
+      <footer>Source: <code>service-usage.json</code><span>·</span><span id="recordCount">Loading records…</span><span class="footer-right">USD · Daily granularity</span></footer>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body></html>
